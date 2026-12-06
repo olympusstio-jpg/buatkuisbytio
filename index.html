@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuis Tio – Foto soal jadi kuis</title>
+<style>
+:root{--t:#10131f;--t2:#44506b;--ac:#0a84ff;--ok:#1fb85c;--no:#f0455a;--sh:rgba(30,50,120,.22);--w:rgba(255,255,255,.34);--w2:rgba(255,255,255,.07);--e:rgba(255,255,255,.7);--bg:#cfe3ff}
+:root[data-theme=dark]{--t:#f5f7ff;--t2:#b5bdd6;--sh:rgba(0,0,0,.5);--w:rgba(255,255,255,.16);--w2:rgba(255,255,255,.03);--e:rgba(255,255,255,.35);--bg:#0a0f24}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--t:#f5f7ff;--t2:#b5bdd6;--sh:rgba(0,0,0,.5);--w:rgba(255,255,255,.16);--w2:rgba(255,255,255,.03);--e:rgba(255,255,255,.35);--bg:#0a0f24}}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;color:var(--t);background:radial-gradient(circle at 12% 8%,#8fd0ff,transparent 45%),radial-gradient(circle at 92% 28%,#ffb3e0,transparent 45%),radial-gradient(circle at 30% 100%,#ffe29a,transparent 50%),var(--bg);min-height:100vh;padding:max(16px,env(safe-area-inset-top)) 16px 120px;overflow-x:hidden}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s}@keyframes pop{from{transform:translateY(8px) scale(.98);opacity:0}}.bob{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}}
+main{max-width:660px;margin:0 auto}
+.lg{position:relative;background:linear-gradient(135deg,var(--w),var(--w2));-webkit-backdrop-filter:blur(16px) saturate(200%) brightness(1.08);backdrop-filter:blur(16px) saturate(200%) brightness(1.08);border:1px solid var(--e);border-radius:32px;box-shadow:inset 2px 2px 1px -1px rgba(255,255,255,.9),inset -2px -2px 1px -1px rgba(255,255,255,.35),inset 0 0 26px rgba(255,255,255,.18),0 20px 46px var(--sh)}
+.lg::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 60% at 12% 0,rgba(255,255,255,.55),transparent 55%);opacity:.5;pointer-events:none}
+.c{padding:24px;margin-bottom:16px}.c>*{position:relative}
+h1{font-size:36px;letter-spacing:-.03em;line-height:1.1}
+h2{font-size:19px;line-height:1.45;font-weight:650}
+h3{font-size:16px;margin-bottom:4px}
+p{line-height:1.55;color:var(--t2)}
+.lead{font-size:17px;margin:10px 0 18px}
+.hero{text-align:center;padding:30px 22px}
+.hero svg{width:116px;height:116px;filter:drop-shadow(0 12px 14px var(--sh))}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:16px}
+.grid .lg{padding:18px}
+.step{display:flex;gap:12px;align-items:center;padding:8px 0}
+.step i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:linear-gradient(180deg,rgba(80,160,255,.95),rgba(10,110,240,.9));color:#fff;box-shadow:inset 0 2px 1px rgba(255,255,255,.6)}
+.tio{display:flex;gap:12px;align-items:flex-end;margin:14px 0}
+.tio svg{flex:none;width:66px;height:66px;filter:drop-shadow(0 6px 8px var(--sh))}
+.bub{flex:1;padding:12px 15px;font-size:14.5px;line-height:1.5;border-radius:24px 24px 24px 8px}
+.bub b{display:block;margin-bottom:2px}
+button{font:inherit;color:var(--t);cursor:pointer}
+.btn{display:block;width:100%;border:1px solid rgba(255,255,255,.7);font-weight:650;color:#fff;padding:15px;border-radius:999px;background:linear-gradient(180deg,rgba(80,160,255,.95),rgba(10,110,240,.9));box-shadow:inset 0 2px 1px rgba(255,255,255,.65),0 10px 24px rgba(10,132,255,.4)}
+.btn.g{margin-top:10px;color:var(--t);background:linear-gradient(135deg,var(--w),var(--w2));box-shadow:inset 0 2px 1px rgba(255,255,255,.6)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:active,.opt:active,.chip:active{transform:scale(.98)}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;padding:13px 16px;line-height:1.45;border-radius:22px;border:1.5px solid var(--e);background:linear-gradient(135deg,var(--w),var(--w2));box-shadow:inset 1px 1px 1px rgba(255,255,255,.7)}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt.sel{border-color:var(--ac);background:rgba(10,132,255,.25)}
+.opt.ok{border-color:var(--ok);background:rgba(31,184,92,.3)}
+.opt.no{border-color:var(--no);background:rgba(240,69,90,.28)}
+.opt:disabled{cursor:default}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.chip{padding:9px 16px;border-radius:99px;border:1px solid var(--e);background:linear-gradient(135deg,var(--w),var(--w2))}
+.chip.on{background:rgba(10,132,255,.35);border-color:var(--ac);font-weight:650}
+.drop{display:block;text-align:center;padding:26px 14px;border-radius:26px;border:2px dashed var(--e);cursor:pointer;margin:8px 0 12px}
+.drop.hot{border-color:var(--ac);background:rgba(10,132,255,.15)}
+.drop input{display:none}
+#th{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.th{position:relative;width:76px;height:76px;border-radius:18px;overflow:hidden;border:1px solid var(--e)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th button{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;line-height:1}
+textarea{width:100%;min-height:120px;resize:vertical;font:inherit;color:var(--t);padding:14px 16px;border-radius:22px;border:1.5px solid var(--e);background:linear-gradient(135deg,var(--w),var(--w2));margin:6px 0 12px}
+label.k{font-weight:650;font-size:14px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.top{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--t2);margin-bottom:8px}
+.bar{height:10px;border-radius:9px;background:var(--w);overflow:hidden;margin-bottom:16px;box-shadow:inset 0 1px 3px var(--sh)}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#4fb0ff,#8a6dff);transition:width .35s}
+.hint{font-size:13px;margin:8px 0 2px}
+.big{font-size:68px;font-weight:760;letter-spacing:-.03em;line-height:1}
+.qi{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 0;border-top:1px solid var(--e)}
+.qi:first-of-type{border-top:0}
+.qi .b{display:flex;gap:8px;flex:none}
+.sm{padding:9px 15px;border-radius:99px;border:1px solid var(--e);background:linear-gradient(135deg,var(--w),var(--w2));font-size:14px}
+.sm.pl{background:rgba(10,132,255,.4);color:#fff}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:4px;padding:6px;border-radius:999px;z-index:5}
+.nav button{border:0;background:none;padding:10px 20px;border-radius:99px;font-weight:600;font-size:14px;color:var(--t2)}
+.nav button.on{color:var(--t);background:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,.15));box-shadow:inset 0 1px 1px rgba(255,255,255,.9)}
+</style>
+</head>
+<body>
+<main id="v"></main>
+<nav class="nav lg" aria-label="Navigasi"><button data-go="home">Beranda</button><button data-go="make">Buat kuis</button><button data-go="coll">Koleksi</button></nav>
+<script>
+var $=function(s){return document.querySelector(s)},v=$("#v");
+var S={imgs:[],txt:"",n:10,mode:"tiru",q:null,i:0,sc:0,sel:[],wrong:[],tok:0,tm:null};
+var DEMO={id:"demo",judul:"Demo: Ekonomi Dasar",soal:[
+{q:"Pendapatan nasional Rp550 triliun dan penduduk 250 juta jiwa. Pendapatan per kapita adalah …",o:["Rp2.000.000","Rp2.200.000","Rp2.500.000","Rp3.700.000"],a:[1],e:"550.000.000.000.000 ÷ 250.000.000 = Rp2.200.000."},
+{q:"Yang termasuk bentuk BUMN adalah …",o:["Persero","Firma","CV","Koperasi"],a:[0],e:"BUMN berbentuk Persero dan Perum; Firma dan CV adalah badan usaha swasta."},
+{q:"Yang termasuk fungsi manajemen adalah …",o:["Perencanaan","Pengawasan","Penyatuan","Pengarahan"],a:[0,1,3],e:"Fungsi manajemen: perencanaan, pengorganisasian, pengarahan, dan pengawasan."}]};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function ld(){try{return JSON.parse(localStorage.getItem("kt")||"[]")}catch(e){return[]}}
+function sv(a){try{localStorage.setItem("kt",JSON.stringify(a))}catch(e){}}
+function tio(m){var mo=m==="sad"?'<path d="M26 45q6-5 12 0" fill="none" stroke="#6b3b2a" stroke-width="2.5" stroke-linecap="round"/>':'<path d="M25 41q7 9 14 0z" fill="#6b3b2a"/>';
+return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="24" fill="#ffd9b3"/><path d="M12 22q20-22 40 0v6H12z" fill="#1d1d28"/><rect x="10" y="26" width="44" height="5" rx="2.5" fill="#d9a441"/><circle cx="23" cy="38" r="3" fill="#2b2118"/><circle cx="41" cy="38" r="3" fill="#2b2118"/><circle cx="22" cy="38" r="1" fill="#fff"/><circle cx="40" cy="38" r="1" fill="#fff"/><circle cx="16" cy="45" r="4" fill="#ff9aa8" opacity=".6"/><circle cx="48" cy="45" r="4" fill="#ff9aa8" opacity=".6"/>'+mo+'</svg>'}
+function say(m,t,h){return '<div class="tio pop">'+tio(m)+'<div class="bub lg">'+(h?'<b>'+h+'</b>':'')+esc(t)+'</div></div>'}
+function go(x){clearInterval(S.tm);document.querySelectorAll(".nav button").forEach(function(b){b.classList.toggle("on",b.dataset.go===x)});window.scrollTo(0,0);({home:home,make:make,coll:coll,play:play,res:res,load:load})[x]()}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-go],[data-act]");if(!b)return;if(b.dataset.go)return go(b.dataset.go);var a=b.dataset.act,id=b.dataset.id;
+if(a==="demo")return startQ(DEMO);
+if(a==="play"){var f=ld().filter(function(q){return q.id===id})[0];if(f)startQ(f)}
+if(a==="del"){if(b.dataset.sure){sv(ld().filter(function(q){return q.id!==id}));coll()}else{b.dataset.sure=1;b.textContent="Yakin hapus?"}}
+if(a==="again")startQ(S.q);
+});
+function home(){v.innerHTML='<section class="lg c hero pop"><div class="bob">'+tio("ok")+'</div><h1>Foto soal, jadi kuis seru.</h1><p class="lead">Kirim foto halaman buku atau tempel teks contoh soal. Tio menyusunnya menjadi kuis lengkap dengan kunci jawaban dan pembahasan.</p><button class="btn" data-go="make">Buat kuis sekarang</button><button class="btn g" data-act="demo">Coba kuis demo</button></section>'
++'<div class="grid"><div class="lg"><h3>Foto atau teks</h3><p>Potret beberapa halaman sekaligus, atau tempel soal langsung.</p></div><div class="lg"><h3>Dibahas Tio</h3><p>Setiap jawaban dijelaskan dengan ramah, benar atau salah.</p></div><div class="lg"><h3>Tersimpan</h3><p>Kuismu masuk Koleksi di perangkat ini untuk diulang kapan saja.</p></div></div>'
++'<section class="lg c"><h2>Cara kerjanya</h2><div class="step"><i>1</i><p>Unggah foto atau tempel teks contoh soal</p></div><div class="step"><i>2</i><p>Pilih jumlah soal dan gaya kuis</p></div><div class="step"><i>3</i><p>Main kuis lalu baca pembahasan dari Tio</p></div></section>'}
+function thumbs(){var t=$("#th");if(!t)return;t.innerHTML="";S.imgs.forEach(function(f,i){var d=document.createElement("div");d.className="th";var im=document.createElement("img");im.src=URL.createObjectURL(f);im.alt="Foto soal "+(i+1);var x=document.createElement("button");x.textContent="×";x.setAttribute("aria-label","Hapus foto");x.onclick=function(){S.imgs.splice(i,1);thumbs()};d.appendChild(im);d.appendChild(x);t.appendChild(d)})}
+function addF(fs){Array.prototype.forEach.call(fs,function(f){if(/^image\//.test(f.type)&&S.imgs.length<5)S.imgs.push(f)});thumbs()}
+function make(){var ch=function(k,arr,cur,lab){return arr.map(function(x){return '<button class="chip'+(x[0]===cur?' on':'')+'" data-k="'+k+'" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")};
+v.innerHTML='<section class="lg c pop"><h2>Buat kuis baru</h2>'+say("ok","Kirim foto soal atau tempel teksnya. Aku yang menyusun kuisnya!")+'<label class="drop" id="dz"><input type="file" id="fi" accept="image/*" multiple><b>Pilih atau seret foto soal</b><p>Maksimal 5 foto · bisa langsung dari kamera</p></label><div id="th"></div><label class="k" for="tx">Atau tempel teks soal / materi</label><textarea id="tx" placeholder="Contoh: 1. Ibu kota Indonesia adalah …"></textarea>'
++'<label class="k">Jumlah soal</label><div class="chips" id="cn">'+ch("n",[[10,"10 soal"],[20,"20 soal"],[30,"30 soal"]],S.n)+'</div><label class="k">Gaya kuis</label><div class="chips" id="cm">'+ch("m",[["tiru","Sesuai contoh"],["variasi","Soal baru sejenis"]],S.mode)+'</div><div id="er"></div><button class="btn" id="gen">Buat kuis</button></section>';
+$("#tx").value=S.txt;$("#tx").oninput=function(){S.txt=this.value};thumbs();
+$("#fi").onchange=function(){addF(this.files);this.value=""};
+var dz=$("#dz");["dragover","dragenter"].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.add("hot")})});["dragleave","drop"].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.remove("hot");if(n==="drop")addF(e.dataTransfer.files)})});
+document.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){var k=b.dataset.k;if(k==="n")S.n=+b.dataset.v;else S.mode=b.dataset.v;b.parentNode.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("on",c===b)})}});
+$("#gen").onclick=gen}
+function load(){var m=["Tio membaca soalmu…","Tio menyusun pilihan jawaban…","Tio menulis pembahasan…","Sedikit lagi, semangat!"],i=0;v.innerHTML='<section class="lg c hero pop"><div class="bob">'+tio("ok")+'</div><h2 id="lm">'+m[0]+'</h2><p class="lead">Biasanya sekitar setengah menit.</p></section>';S.tm=setInterval(function(){i=(i+1)%m.length;var e=$("#lm");if(e)e.textContent=m[i]},2600)}
+async function gen(){var er=$("#er"),txt=S.txt.trim();er.innerHTML="";
+if(!S.imgs.length&&txt.length<10){er.innerHTML=say("sad","Tambahkan foto atau tempel teks soal dulu ya.");return}
+var sm=null;try{sm=await claude.use("sample")}catch(e){}
+if(!sm){er.innerHTML=say("sad","Fitur AI hanya aktif jika halaman ini dibuka dari tautan Claude (kamu perlu masuk). Sementara itu, coba kuis demo dari Beranda.");return}
+var tk=++S.tok;go("make");S.tm=null;load();
+var img=false;try{img=!!(await sm.limits()).images}catch(e){}
+var use=img?S.imgs:[];
+var p="Kamu pembuat kuis untuk pelajar Indonesia. Dari bahan (foto dan/atau teks) buat kuis dengan TEPAT "+S.n+" soal. "+(S.mode==="tiru"?"Pakai soal yang ada di bahan sebanyak mungkin; jika kurang, tambah soal baru yang sejenis. ":"Buat soal BARU yang sejenis dengan topik bahan, jangan menyalin. ")+"Aturan: semua soal berbentuk pilihan ganda dengan 4-5 opsi (ubah isian dan uraian menjadi pilihan ganda); jika soal meminta lebih dari satu jawaban, isi a dengan semua indeks benar. Tentukan kunci jawaban dengan teliti, jangan jadikan coretan siswa sebagai kunci, dan hitung soal hitungan dengan benar. Opsi ditulis tanpa awalan huruf. Isi e dengan pembahasan ramah 1-2 kalimat. Balas HANYA JSON: {\"judul\":\"...\",\"soal\":[{\"q\":\"...\",\"o\":[\"...\"],\"a\":[0],\"e\":\"...\"}]} dengan indeks a mulai dari 0."+(S.imgs.length&&!img?" (Foto tidak dapat dibaca di sini, gunakan teks saja.)":"")+(txt?"\n\nTeks bahan:\n"+txt:"");
+try{var r=await sm.json(p,{images:use,cache:false,modelTier:"default"});if(tk!==S.tok)return;
+var qs=(r.soal||[]).map(function(x){if(!x||typeof x.q!=="string"||!Array.isArray(x.o)||x.o.length<2)return null;var o=x.o.map(String),a=(Array.isArray(x.a)?x.a:[x.a]).filter(function(n){return Number.isInteger(n)&&n>=0&&n<o.length});if(!a.length)return null;return{q:x.q,o:o,a:a,e:String(x.e||"")}}).filter(Boolean);
+if(!qs.length)throw 0;
+var qz={id:"q"+Date.now(),judul:String(r.judul||"Kuis baru"),soal:qs,tgl:new Date().toLocaleDateString("id-ID"),best:null};var all=ld();all.unshift(qz);sv(all);startQ(qz)}
+catch(e){clearInterval(S.tm);if(tk!==S.tok)return;make();$("#er").innerHTML=say("sad",e&&e.code==="not_granted"?"Izin ditolak. Setujui izin saat diminta agar Tio bisa membaca soalmu.":e&&e.code==="rate_limited"?"Terlalu sering mencoba. Tunggu sebentar lalu coba lagi.":"Tio belum berhasil membuat kuis. Coba foto yang lebih jelas atau kurangi jumlah soal.","Maaf ya")}}
+function startQ(q){S.q=q;S.i=0;S.sc=0;S.wrong=[];go("play")}
+function play(){var q=S.q.soal[S.i],n=S.q.soal.length,multi=q.a.length>1;S.sel=[];
+v.innerHTML='<section class="lg c pop"><div class="top"><span>'+esc(S.q.judul)+' · Soal '+(S.i+1)+'/'+n+'</span><span>Skor '+S.sc+'</span></div><div class="bar"><i style="width:'+(S.i/n*100)+'%"></i></div><h2>'+esc(q.q)+'</h2>'+(multi?'<p class="hint">Pilih semua jawaban yang benar, lalu tekan Periksa.</p>':'')+'<div>'+q.o.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+String.fromCharCode(97+k)+'. '+esc(o)+'</button>'}).join("")+'</div><div id="fb">'+(multi?'<div style="height:14px"></div><button class="btn" id="ck" disabled>Periksa jawaban</button>':'')+'</div></section>';
+document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){var k=+b.dataset.k;if(!multi)return grade([k]);var x=S.sel.indexOf(k);x<0?S.sel.push(k):S.sel.splice(x,1);b.classList.toggle("sel",x<0);$("#ck").disabled=!S.sel.length}});
+if(multi)$("#ck").onclick=function(){grade(S.sel.slice())}}
+var OK=["Mantap! Kamu hebat!","Yeay, benar sekali!","Keren, pertahankan ya!","Tepat! Tio bangga padamu!"],NO=["Tidak apa-apa, salah itu bagian dari belajar.","Hampir! Yuk pahami penjelasannya.","Semangat, soal berikutnya pasti bisa!","Tenang, Tio temani sampai paham."];
+function grade(p){var q=S.q.soal[S.i],good=p.length===q.a.length&&q.a.every(function(x){return p.indexOf(x)>-1}),last=S.i===S.q.soal.length-1;
+if(good)S.sc++;else S.wrong.push(S.i+1);
+document.querySelectorAll(".opt").forEach(function(b){var k=+b.dataset.k;b.disabled=true;b.classList.remove("sel");if(q.a.indexOf(k)>-1)b.classList.add("ok");else if(p.indexOf(k)>-1)b.classList.add("no")});
+var m=good?OK:NO;$("#fb").innerHTML=say(good?"ok":"sad",q.e||(good?"Jawabanmu tepat.":"Cek lagi jawaban yang benar ditandai hijau."),(good?"✅ ":"❌ ")+m[Math.floor(Math.random()*4)])+'<button class="btn" id="nx">'+(last?"Lihat hasil":"Soal berikutnya")+'</button>';
+var nx=$("#nx");nx.onclick=function(){last?go("res"):(S.i++,play())};nx.scrollIntoView({block:"nearest",behavior:"smooth"})}
+function res(){var n=S.q.soal.length,pc=Math.round(S.sc/n*100),all=ld();all.forEach(function(x){if(x.id===S.q.id&&(x.best==null||pc>x.best))x.best=pc});sv(all);
+var msg=pc>=85?"Luar biasa! Kamu menguasai materi ini.":pc>=70?"Bagus sekali! Sedikit lagi sempurna.":pc>=50?"Lumayan! Ulangi soal yang masih salah ya.":"Jangan menyerah. Yuk ulangi, Tio selalu di sini!";
+v.innerHTML='<section class="lg c hero pop"><p>Hasil akhir</p><div class="big">'+pc+'</div><p>'+S.sc+' benar dari '+n+' soal</p>'+say(pc>=70?"ok":"sad",msg,"Kata Tio")+(S.wrong.length?'<p>Soal yang masih salah: nomor '+S.wrong.join(", ")+'</p><div style="height:14px"></div>':'')+'<button class="btn" data-act="again">Ulangi kuis</button><button class="btn g" data-go="make">Buat kuis lain</button><button class="btn g" data-go="coll">Lihat koleksi</button></section>'}
+function coll(){var a=ld();v.innerHTML='<section class="lg c pop"><h2>Koleksi kuis</h2>'+(a.length?a.map(function(q){return '<div class="qi"><div><b>'+esc(q.judul)+'</b><p>'+q.soal.length+' soal · '+esc(q.tgl||"")+(q.best!=null?' · terbaik '+q.best:'')+'</p></div><div class="b"><button class="sm pl" data-act="play" data-id="'+esc(q.id)+'">Main</button><button class="sm" data-act="del" data-id="'+esc(q.id)+'">Hapus</button></div></div>'}).join(""):say("ok","Belum ada kuis. Yuk buat yang pertama dari foto soalmu!")+'<button class="btn" data-go="make">Buat kuis</button>')+'</section>'}
+document.querySelector(".nav").setAttribute("role","navigation");go("home");
+</script>
+</body>
+</html>
